@@ -5,15 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Some of my one-filers </title>
     <style>
-      body {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--text-main);
-            min-height: 100dvh; height: 100dvh; width: 100%;
-            overflow: hidden; overscroll-behavior: none;
-            background: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Saturn_V_launches.jpg/960px-Saturn_V_launches.jpg') no-repeat center center fixed, var(--bg-base);
+        body {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Saturn_V_launches.jpg/960px-Saturn_V_launches.jpg');
             background-size: cover;
-            display: flex; flex-direction: column;
-        } 
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #000;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
         .container {
             background: rgba(0, 0, 0, 0.88);
             max-width: 900px;
@@ -162,7 +165,7 @@
                 
                 if (file.name === "IndiansInWorld.py") {
                     descHtml += `
-                        <a href="https://github.com/tnm-yes-anyidea/uncommon-tinkering/blob/master/extras/diaspora_analysis.png" 
+                        <a href="https://github.com/tnm-yes-anyidea/uncommon-tinkering/blob/main/extras/diaspora_analysis.png" 
                            target="_blank" 
                            class="analysis-link">
                            📊 View Diaspora Analysis Image
@@ -176,7 +179,6 @@
                            📊 View the UI
                         </a>`;
                 }
-
             }
 
             return `
@@ -214,3 +216,5 @@
 
     init();
 </script>
+</body>
+</html>
