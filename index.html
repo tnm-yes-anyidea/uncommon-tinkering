@@ -5,18 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Some of my one-filers </title>
     <style>
-        body {
-            background-image: url('https://upload.wikimedia.org/wikipedia/en/3/3b/Dark_Side_of_the_Moon.png');
+      body {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-main);
+            min-height: 100dvh; height: 100dvh; width: 100%;
+            overflow: hidden; overscroll-behavior: none;
+            background: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Saturn_V_launches.jpg/960px-Saturn_V_launches.jpg') no-repeat center center fixed, var(--bg-base);
             background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-color: #000;
-            color: #ffffff;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 40px 20px;
-        }
-
+            display: flex; flex-direction: column;
+        } 
         .container {
             background: rgba(0, 0, 0, 0.88);
             max-width: 900px;
@@ -165,12 +162,21 @@
                 
                 if (file.name === "IndiansInWorld.py") {
                     descHtml += `
-                        <a href="https://github.com/tnm-yes-anyidea/uncommon-tinkering/blob/main/extras/diaspora_analysis.png" 
+                        <a href="https://github.com/tnm-yes-anyidea/uncommon-tinkering/blob/master/extras/diaspora_analysis.png" 
                            target="_blank" 
                            class="analysis-link">
                            📊 View Diaspora Analysis Image
                         </a>`;
                 }
+                if (file.name === "r-ui.go") {
+                    descHtml += `
+                        <a href="https://github.com/tnm-yes-anyidea/uncommon-tinkering/blob/master/extras/rclone-rsync-ui.png" 
+                           target="_blank" 
+                           class="analysis-link">
+                           📊 View the UI
+                        </a>`;
+                }
+
             }
 
             return `
