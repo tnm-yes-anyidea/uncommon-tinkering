@@ -129,7 +129,7 @@
 <script>
     const repoOwner = 'tnm-yes-anyidea';
     const repoName = 'uncommon-tinkering';
-    const descriptionsUrl = `./descriptions.json`; // Read locally
+    const descriptionsUrl = `https://raw.githubusercontent.com/${repoOwner}/${repoName}/master/descriptions.json`;
     const filesUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/contents`;
     async function fetchDescriptions() {
         try {
