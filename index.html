@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Some of my one-filers </title>
+    <title>Some of my one-filers</title>
     <style>
         body {
             background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Saturn_V_launches.jpg/960px-Saturn_V_launches.jpg');
@@ -120,7 +120,7 @@
     <div class="container">
         <h1>Uncommon Tinkering</h1>
         <p class="repo-desc">Project Directory: <strong>tnm-yes-anyidea/uncommon-tinkering</strong></p>
-        
+
         <ul id="file-list">
             <li class="loading">Syncing with GitHub and retrieving descriptions...</li>
         </ul>
@@ -129,17 +129,25 @@
 <script>
     const repoOwner = 'tnm-yes-anyidea';
     const repoName = 'uncommon-tinkering';
-    const descriptionsUrl = `https://raw.githubusercontent.com/${repoOwner}/${repoName}/master/descriptions.json`;
+    const branch = 'master';
     const filesUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/contents`;
+    const localDescriptionsUrl = `./descriptions.json`;
+    const rawDescriptionsUrl = `https://raw.githubusercontent.com/${repoOwner}/${repoName}/${branch}/descriptions.json`;
+
     async function fetchDescriptions() {
-        try {
-            const response = await fetch(descriptionsUrl);
-            if (!response.ok) return {};
-            return await response.json();
-        } catch (err) {
-            console.error("Could not load descriptions.json", err);
-            return {};
+        for (const url of [localDescriptionsUrl, rawDescriptionsUrl]) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    console.warn(`Failed to fetch ${url}: HTTP ${response.status}`);
+                    continue;
+                }
+                return await response.json();
+            } catch (err) {
+                console.warn(`Error loading ${url}:`, err);
+            }
         }
+        return {};
     }
 
     function filterDotfiles(files) {
@@ -149,7 +157,7 @@
     function renderFiles(files, descriptionsMap) {
         const fileList = document.getElementById('file-list');
         const visibleFiles = filterDotfiles(files);
-        
+
         if (visibleFiles.length === 0) {
             fileList.innerHTML = "<li>No files found in this repository.</li>";
             return;
@@ -158,22 +166,22 @@
         fileList.innerHTML = visibleFiles.map(file => {
             const rawDesc = descriptionsMap[file.name];
             let descHtml = `<span class="no-desc">No description available for ${file.name}.</span>`;
-            
+
             if (rawDesc && Array.isArray(rawDesc)) {
                 descHtml = rawDesc.map(para => `<p>${para}</p>`).join('');
-                
+
                 if (file.name === "IndiansInWorld.py") {
                     descHtml += `
-                        <a href="https://github.com/tnm-yes-anyidea/uncommon-tinkering/blob/main/extras/diaspora_analysis.png" 
-                           target="_blank" 
+                        <a href="https://github.com/${repoOwner}/${repoName}/blob/${branch}/extras/diaspora_analysis.png"
+                           target="_blank"
                            class="analysis-link">
                            📊 View Diaspora Analysis Image
                         </a>`;
                 }
                 if (file.name === "r-ui.go") {
                     descHtml += `
-                        <a href="https://github.com/tnm-yes-anyidea/uncommon-tinkering/blob/master/extras/rclone-rsync-ui.png" 
-                           target="_blank" 
+                        <a href="https://github.com/${repoOwner}/${repoName}/blob/${branch}/extras/rclone-rsync-ui.png"
+                           target="_blank"
                            class="analysis-link">
                            📊 View the UI
                         </a>`;
@@ -204,7 +212,7 @@
                 fetchDescriptions()
             ]);
 
-            if (!filesRes.ok) throw new Error("Could not load files list.");
+            if (!filesRes.ok) throw new Error(`Could not load files list (HTTP ${filesRes.status}).`);
             const files = await filesRes.json();
 
             renderFiles(files, descriptionsMap);
