@@ -50,6 +50,15 @@
   "desc_manager/__pycache__/interface.cpython-313.pyc": [
     "hello world"
   ],
+  "git_email.go": [
+    "go one-filer to audit local git repos for email leaks, config privacy, exposed timezones, and tracked secrets",
+    "",
+    "Features: recursive .git discovery, noreply vs public/corporate email checks, mixed-identity warnings, commit.gpgsign status, UTC offset detection, sensitive file/secret scanning, and -set-noreply to fix local user.email",
+    "",
+    "Usage: go run git_email.go -dir ~/projects (-secrets=false to skip file scanning)",
+    "",
+    "Tip: use git filter-repo --email-callback to scrub already-exposed emails from past commit history"
+]
   "hide":[
     "bash script to hide terminal infos and start asciinema",
     "",
