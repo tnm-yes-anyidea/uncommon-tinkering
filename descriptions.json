@@ -42,7 +42,7 @@
     "This uses python and  yt-dlp(successor of yt-dl for a good UI for downloadding mp3 or mp4"
   ],
   "r-ui.go":[
-    "UI for rclone and rsync,also helps learning CLI commands
+    "UI for rclone and rsync,also helps learning CLI commands"
   ],
   "desc_manager/interface.py": [
     "comment only"
